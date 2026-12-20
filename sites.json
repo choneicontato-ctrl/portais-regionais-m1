@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "portal-aruana-go",
+    "name": "Portal Aruanã & Araguaia",
+    "short": "M1",
+    "city": "Aruanã",
+    "state": "GO",
+    "lat": -14.9206,
+    "lon": -51.0819,
+    "ga4Id": "G-WZX972667G",
+    "rssState": "go",
+    "nearby": ["Britânia - GO (38 km)", "Mozarlândia - GO (56 km)", "Araguapaz - GO (42 km)", "Jussara - GO (85 km)", "Itapirapuã - GO (72 km)", "Goiás - GO (148 km)", "Goiânia - GO (315 km)"]
+  },
+  {
+    "slug": "portal-rio-verde-go",
+    "name": "Portal Rio Verde Goiás",
+    "short": "M1",
+    "city": "Rio Verde",
+    "state": "GO",
+    "lat": -17.7923,
+    "lon": -50.9192,
+    "ga4Id": "G-WZX972667G",
+    "rssState": "go",
+    "nearby": ["Montividiu - GO (45 km)", "Santa Helena de Goiás - GO (35 km)", "Jataí - GO (94 km)", "Quirinópolis - GO (105 km)", "Mineiros - GO (195 km)", "Paraúna - GO (88 km)", "Goiânia - GO (232 km)"]
+  },
+  {
+    "slug": "portal-jatai-go",
+    "name": "Portal Jataí Goiás",
+    "short": "M1",
+    "city": "Jataí",
+    "state": "GO",
+    "lat": -17.8814,
+    "lon": -51.7144,
+    "ga4Id": "G-WZX972667G",
+    "rssState": "go",
+    "nearby": ["Rio Verde - GO (94 km)", "Mineiros - GO (105 km)", "Caiapônia - GO (115 km)", "Serranópolis - GO (78 km)", "Perolândia - GO (62 km)", "Chapadão do Céu - GO (145 km)", "Goiânia - GO (321 km)"]
+  },
+  {
+    "slug": "portal-cristalina-go",
+    "name": "Portal Cristalina Goiás",
+    "short": "M1",
+    "city": "Cristalina",
+    "state": "GO",
+    "lat": -16.7686,
+    "lon": -47.6136,
+    "ga4Id": "G-WZX972667G",
+    "rssState": "go",
+    "nearby": ["Luziânia - GO (72 km)", "Ipameri - GO (96 km)", "Catalão - GO (148 km)", "Valparaíso de Goiás - GO (98 km)", "Unaí - MG (118 km)", "Brasília - DF (132 km)", "Goiânia - GO (278 km)"]
+  },
+  {
+    "slug": "portal-sinop-mt",
+    "name": "Portal Sinop Mato Grosso",
+    "short": "M1",
+    "city": "Sinop",
+    "state": "MT",
+    "lat": -11.8604,
+    "lon": -55.5091,
+    "ga4Id": "G-WZX972667G",
+    "rssState": "mt",
+    "nearby": ["Sorriso - MT (85 km)", "Vera - MT (78 km)", "Cláudia - MT (90 km)", "Itaúba - MT (102 km)", "Lucas do Rio Verde - MT (148 km)", "Nova Mutum - MT (235 km)", "Cuiabá - MT (480 km)"]
+  },
+  {
+    "slug": "portal-sorriso-mt",
+    "name": "Portal Sorriso Mato Grosso",
+    "short": "M1",
+    "city": "Sorriso",
+    "state": "MT",
+    "lat": -12.5425,
+    "lon": -55.7211,
+    "ga4Id": "G-WZX972667G",
+    "rssState": "mt",
+    "nearby": ["Lucas do Rio Verde - MT (64 km)", "Sinop - MT (85 km)", "Ipiranga do Norte - MT (82 km)", "Tapurah - MT (118 km)", "Nova Ubiratã - MT (92 km)", "Nova Mutum - MT (152 km)", "Cuiabá - MT (398 km)"]
+  },
+  {
+    "slug": "portal-palmas-to",
+    "name": "Portal Palmas Tocantins",
+    "short": "M1",
+    "city": "Palmas",
+    "state": "TO",
+    "lat": -10.1840,
+    "lon": -48.3336,
+    "ga4Id": "G-WZX972667G",
+    "rssState": "to",
+    "nearby": ["Porto Nacional - TO (62 km)", "Paraíso do Tocantins - TO (68 km)", "Miracema do Tocantins - TO (78 km)", "Lajeado - TO (56 km)", "Monte do Carmo - TO (92 km)", "Gurupi - TO (225 km)", "Araguaína - TO (378 km)"]
+  },
+  {
+    "slug": "portal-gurupi-to",
+    "name": "Portal Gurupi Tocantins",
+    "short": "M1",
+    "city": "Gurupi",
+    "state": "TO",
+    "lat": -11.7279,
+    "lon": -49.0686,
+    "ga4Id": "G-WZX972667G",
+    "rssState": "to",
+    "nearby": ["Aliança do Tocantins - TO (18 km)", "Cariri do Tocantins - TO (24 km)", "Formoso do Araguaia - TO (78 km)", "Peixe - TO (92 km)", "Dueré - TO (58 km)", "Porto Nacional - TO (168 km)", "Palmas - TO (225 km)"]
+  }
+]

@@ -1,0 +1,37 @@
+name: Auto-Publish 8 Regional M1 Portals
+
+on:
+  schedule:
+    - cron: '23 */2 * * *' # A cada 2 horas na nuvem
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Sync official regional news
+        run: node auto-update.mjs
+      - name: Commit updated news pool
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/news-pool.json
+          git diff --cached --quiet || git commit -m "chore: sync regional news pool"
+          git push
+      - name: Generate all 8 regional M1 portals
+        run: node generator.mjs
+      - name: Deploy all 8 portals to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node deploy-cloud.mjs
