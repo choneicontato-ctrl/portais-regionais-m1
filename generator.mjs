@@ -90,6 +90,16 @@ body{margin:0;font-family:'Inter',system-ui,sans-serif;background:var(--bg);colo
 
   fs.writeFileSync(path.join(outDir, 'styles.css'), css);
 
+  const seasonBannerHtml = (() => {
+    const sp = path.join(process.cwd(), 'calendario-sazonal.json');
+    if (!fs.existsSync(sp)) return '';
+    const list = JSON.parse(fs.readFileSync(sp, 'utf8').replace(/^\uFEFF/, ''));
+    const md = new Date().toISOString().slice(5, 10);
+    const ev = list.find((x) => x.start <= x.end ? (md >= x.start && md <= x.end) : (md >= x.start || md <= x.end));
+    if (!ev || !Array.isArray(ev.products) || !ev.products.length) return '';
+    return `<section style="margin:14px 0 8px;padding:14px 16px;border-radius:8px;background:linear-gradient(135deg,#173310,#244D19);border:2px solid var(--gold);color:#fff;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><strong style="color:var(--gold);font-size:.82rem;">📅 ${esc(ev.badge)}</strong><small style="opacity:.88;">${esc(ev.title)}</small></div><div class="grid" style="margin:0;">${ev.products.map((p) => `<article class="card"><img src="${esc(p.foto)}" alt="${esc(p.titulo)}" style="height:150px;object-fit:contain;background:#fff;padding:8px;" loading="lazy"><div class="card-b"><span class="tag" style="background:#EEF5EB;color:#244A19;">${esc(p.categoria)}</span><strong style="font-size:.84rem;color:#111;">${esc(p.titulo)}</strong><a class="btn btn-green" style="margin-top:auto;" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer sponsored nofollow">${esc(ev.cta)} &nearr;</a></div></article>`).join('')}</div></section>`;
+  })();
+
   const layout = (title, desc, canon, body, extra = '') => `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -115,7 +125,7 @@ body{margin:0;font-family:'Inter',system-ui,sans-serif;background:var(--bg);colo
   <nav class="nav"><div class="container nav-in">
     <a href="/">Início</a><a href="/#noticias">Notícias</a><a href="/#ofertas-agro">Ofertas Agro &amp; Pesca</a><a href="/#servicos">Google Maps</a><a href="/#regioes">Região 300 km</a><a href="/sobre">Sobre</a>
   </div></nav>
-  <main class="container">${body}</main>
+  <main class="container">${seasonBannerHtml}${body}</main>
   <footer class="footer"><div class="container">
     <strong>${esc(site.name)}</strong> • Notícias verificadas com crédito à fonte oficial e guia de serviços em ${esc(site.city)} - ${esc(site.state)}.<br>
     <small><a href="/sobre" style="color:#FEF08A;">Sobre</a> · <a href="/privacidade" style="color:#FEF08A;">Privacidade</a> · <a href="/contato" style="color:#FEF08A;">Contato</a></small>
